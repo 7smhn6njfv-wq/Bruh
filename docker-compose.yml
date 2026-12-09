@@ -1,0 +1,20 @@
+services:
+  browser:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      BROWSER_TOKEN: ${BROWSER_TOKEN:?Set a long random BROWSER_TOKEN in your environment}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://7smhn6njfv-wq.github.io}
+    restart: unless-stopped
+    init: true
+    shm_size: 1gb
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
